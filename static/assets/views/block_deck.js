@@ -46,9 +46,12 @@ window.BlockDeck = {
         </div>
       </div>
       <div class="summary" v-if="preview">
+        <div class="verdict" :class="preview.airable ? 'good' : 'bad'">
+          <span class="lamp"></span>{{ preview.airable ? '合规可播' : '禁播：未过目录闸' }}
+        </div>
         <div>
           <b>{{ preview.group_code || '未解出' }}</b>
-          <span v-if="preview.pi_hex"> · {{ preview.pi_hex }} {{ preview.call_name }}</span>
+          <span v-if="preview.pi_hex"> · {{ preview.pi_hex }} {{ preview.call_name || '（名录外台标）' }}</span>
           <span v-if="preview.pty_name"> · {{ preview.pty_name }}</span>
         </div>
         <div class="sub">

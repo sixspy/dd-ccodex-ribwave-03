@@ -16,6 +16,7 @@ from ribwave.repos.base import DeskConnection
 from ribwave.repos.pi_repo import PiRepo
 from ribwave.repos.power_repo import PowerRepo
 from ribwave.repos.reel_repo import ReelRepo
+from ribwave.repos.reject_counter_repo import RejectCounterRepo
 from ribwave.repos.scrap_repo import ScrapRepo
 
 
@@ -27,6 +28,7 @@ class StudioBoards:
         self.scrap = ScrapRepo()
         self.power = PowerRepo()
         self.programs = PiRepo()
+        self.reject_counter = RejectCounterRepo()
 
     def reel_timeline(self) -> list[dict]:
         with DeskConnection(self.settings.db_path) as con:
@@ -58,6 +60,11 @@ class StudioBoards:
     def power_needles(self) -> list[dict]:
         with DeskConnection(self.settings.db_path) as con:
             return [needle.as_dict() for needle in self.power.list_latest(con)]
+
+    def reject_counters(self) -> dict:
+        with DeskConnection(self.settings.db_path) as con:
+            rows = self.reject_counter.list_all(con)
+            return {"total": int(sum(int(row["reject_count"]) for row in rows)), "rows": rows}
 
 
 def _assemble(slots: list[AirSlot]) -> tuple[dict[str, PsBuffer], dict[str, AfPlan], dict[tuple[str, str], RtBuffer]]:

@@ -174,14 +174,14 @@
     {
       "reel_no": "JW-0902",
       "minute": 16,
-      "pi_hex": "D00D",
+      "pi_hex": "C3A4",
       "version": "A",
       "tp": 0,
-      "pty": 0,
-      "address": 0,
-      "chars": "NO",
-      "af": [224, 205],
-      "note": "目录里没有这个节目识别"
+      "pty": 11,
+      "address": 1,
+      "chars": "RB",
+      "af": [205, 205],
+      "note": "港湾音乐第二段，节目识别已备案"
     },
     {
       "reel_no": "JW-0903",

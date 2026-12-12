@@ -25,8 +25,11 @@ def test_login_boards_and_scrap_reasons(client, auth):
     scrap = client.get("/api/studio/scrap", headers=auth).json()
     texts = " ".join(row["reason_text"] for row in scrap)
     assert "高过执照" in texts
-    assert "还没进目录" in texts
     assert "校验字对不上" in texts
+    # 甲路径：名录外 PI 硬拒，不进废组匣，只在拒译计数里留账
+    assert all(row["pi_hex"] != "D00D" for row in scrap)
+    counters = client.get("/api/studio/reject-counters", headers=auth).json()
+    assert counters["total"] == 0
 
     power = client.get("/api/studio/power", headers=auth).json()
     alarms = {row["site_code"]: row["alarm"] for row in power}
@@ -89,4 +92,7 @@ def test_architecture_is_not_the_old_feed_pair():
 
     rows = discover()
     assert [row["id"] for row in rows] == list(range(1, 16))
-    assert all(row["wired"] is False for row in rows)
+    wired_map = {row["id"]: row["wired"] for row in rows}
+    # ribwave-03：只有切口 3（PI 未登记禁升播出册）接线，其余保持潜伏
+    assert wired_map[3] is True
+    assert all(wired is False for cut_id, wired in wired_map.items() if cut_id != 3)

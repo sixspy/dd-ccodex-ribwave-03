@@ -263,3 +263,38 @@ textarea { min-height: 96px; resize: vertical; }
 .stack-rail .rail-block:first-child { border-top: 0; }
 .stack-rail .rail-scroll { flex: 1; min-height: 0; }
 .strip { display: none !important; }
+
+/* ribwave-03：名录外 PI 禁升闸的同源判红灯与拒译计数分账 */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+}
+.verdict .lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.verdict.good { color: var(--ok); background: rgba(143, 191, 154, 0.12); }
+.verdict.bad { color: var(--coral); background: rgba(224, 122, 98, 0.14); }
+.reject-counter {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.reject-counter header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reject-counter .tiny { color: var(--muted); font-size: 11px; margin: 4px 0 8px; }
+.reject-row { border-left: 3px solid var(--coral); }

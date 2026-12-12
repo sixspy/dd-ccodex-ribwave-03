@@ -3,6 +3,7 @@ window.MeterRail = {
     power: { type: Array, default: () => [] },
     onAir: { type: Array, default: () => [] },
     scrap: { type: Array, default: () => [] },
+    rejectCounters: { type: Object, default: () => ({ total: 0, rows: [] }) },
   },
   computed: {
     aired() {
@@ -67,6 +68,18 @@ window.MeterRail = {
             <span class="ps">{{ ticket.reason_text }}</span>
           </article>
           <p v-if="!scrap.length" class="empty">废组匣是空的</p>
+          <div class="reject-counter">
+            <header>
+              <strong>未备案拒译计数</strong>
+              <em class="chip bad">{{ rejectCounters.total || 0 }}</em>
+            </header>
+            <p class="tiny">硬拒不留载荷、不升播出册；须上游换发已备案识别码</p>
+            <article v-for="row in rejectCounters.rows" :key="row.pi_hex" class="scrap-card reject-row">
+              <strong>PI {{ row.pi_hex }}</strong>
+              <span class="ps">拒译 {{ row.reject_count }} 次 · 末次 {{ String(row.last_rejected_at).replace('T', ' ').replace('+00:00', '') }}</span>
+            </article>
+            <p v-if="!rejectCounters.rows.length" class="empty">还没有名录外台标撞闸</p>
+          </div>
         </div>
       </section>
     </aside>

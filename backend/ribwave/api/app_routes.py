@@ -76,6 +76,11 @@ def build_router(settings: Settings):
         del staff
         return boards.power_needles()
 
+    @router.get("/api/studio/reject-counters")
+    def studio_reject_counters(staff: dict = Depends(require_staff)) -> dict:
+        del staff
+        return boards.reject_counters()
+
     return router
 
 

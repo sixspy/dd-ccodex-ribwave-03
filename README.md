@@ -36,3 +36,13 @@ uvicorn ribwave.app:app --host 127.0.0.1 --port 15211
 - `GET /api/studio/on-air`
 - `GET /api/studio/scrap`
 - `GET /api/studio/power`
+- `GET /api/studio/reject-counters` 未备案 PI 硬拒计数（甲路径）
+
+## 名录外台标口径（ribwave-03，甲路径）
+
+节目识别码（PI）非零且不在 `pi_catalog` 的分组，在推进闸门即刻硬拒（HTTP 403）：
+不写入台带轴、正式播出册、废组匣，分组载荷一处不留，只按 PI 在
+`unregistered_pi_rejects` 累增拒译计数；须上游换发已备案识别码再推。
+`/decode` 只读预览对名录外 PI 始终判红（`airable=false`、原因码 `PI_UNKNOWN`），
+节目目录闸、正式播出册、可播预览面三处同源，不存在假绿。单次拒升判定预算
+50ms（实测中位约 7ms）。

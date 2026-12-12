@@ -83,6 +83,14 @@ CREATE TABLE IF NOT EXISTS reject_pile (
     FOREIGN KEY (reel_id) REFERENCES incoming_reels(id)
 );
 
+-- 甲路径：名录外 PI 硬拒专用。只记账，不留任何分组载荷。
+CREATE TABLE IF NOT EXISTS unregistered_pi_rejects (
+    pi_hex TEXT PRIMARY KEY,
+    reject_count INTEGER NOT NULL,
+    first_rejected_at TEXT NOT NULL,
+    last_rejected_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS tx_power (
     id INTEGER PRIMARY KEY,
     site_code TEXT NOT NULL,
@@ -115,8 +123,9 @@ class DeskConnection:
 
     def __enter__(self) -> DeskConnection:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._con = sqlite3.connect(self.path)
+        self._con = sqlite3.connect(self.path, timeout=30)
         self._con.row_factory = sqlite3.Row
+        self._con.execute("PRAGMA busy_timeout = 30000")
         self._con.execute("PRAGMA foreign_keys = ON")
         self._con.executescript(SCHEMA)
         return self

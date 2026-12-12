@@ -13,6 +13,7 @@ createApp({
     const onAir = ref([]);
     const scrap = ref([]);
     const power = ref([]);
+    const rejectCounters = ref({ total: 0, rows: [] });
     const preview = ref(null);
     const selectedId = ref(0);
     const form = ref({ reel_no: "JW-LIVE-01", hex_body: "", note: "" });
@@ -53,6 +54,7 @@ createApp({
       onAir.value = await api("/api/studio/on-air");
       scrap.value = await api("/api/studio/scrap");
       power.value = await api("/api/studio/power");
+      rejectCounters.value = await api("/api/studio/reject-counters");
     }
 
     async function doLogin() {
@@ -144,7 +146,7 @@ createApp({
     });
 
     return {
-      token, user, badge, pin, err, busy, reels, onAir, scrap, power,
+      token, user, badge, pin, err, busy, reels, onAir, scrap, power, rejectCounters,
       preview, selectedId, form, doLogin, logout, pick, decode, push,
     };
   },
@@ -185,7 +187,7 @@ createApp({
           @decode="decode"
           @push="push"
         ></block-deck>
-        <meter-rail :power="power" :on-air="onAir" :scrap="scrap"></meter-rail>
+        <meter-rail :power="power" :on-air="onAir" :scrap="scrap" :reject-counters="rejectCounters"></meter-rail>
       </main>
     </div>
   `,
